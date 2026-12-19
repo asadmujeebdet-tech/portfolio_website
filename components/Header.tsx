@@ -38,7 +38,7 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <a className="button small" href="#contact">Hire me</a>
+          <a className="button small" href={person.resume} target="_blank" rel="noopener">Resume</a>
           <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>

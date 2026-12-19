@@ -3,7 +3,7 @@
 Next.js 16 + React 19. Deploys to Vercel with zero config.
 
 ## Highlights
-- Clean, light, fast design with one accent color; works from phones to wide desktops
+- Dark, recruiter-friendly design: every section shares one aligned two-column layout; works from phones to wide desktops
 - Conversion-first: Hire me / resume above the fold, mobile action dock (Email, WhatsApp, Resume), contact form with mailto fallback
 - Key projects, skills, experience with company logos, volunteer section with posters and photos, awards and certificates
 - SEO: metadata, Open Graph image, JSON-LD, sitemap, robots; old Flask URLs redirect to the new sections

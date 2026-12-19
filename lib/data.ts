@@ -12,9 +12,9 @@ export const person = {
 };
 
 export const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
   { href: "#volunteer", label: "Volunteer" },
   { href: "#credentials", label: "Credentials" },
   { href: "#contact", label: "Contact" },

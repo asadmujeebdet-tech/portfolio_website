@@ -54,62 +54,70 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="contact">
-      <div className="wrap contact-grid">
-        <div>
-          <h2>Hiring a data analyst? Let’s talk.</h2>
-          <p className="lead">
-            I’m open to full-time roles and freelance analytics projects. Tell me what you’re trying to measure or
-            fix.
-          </p>
+    <section id="contact" className="section">
+      <div className="wrap split">
+        <div className="rail">
+          <h2>Let’s talk</h2>
+          <p>Open to full-time roles and freelance projects. Tell me what you want to measure or fix.</p>
+        </div>
+
+        <div className="body">
+          <form onSubmit={submit}>
+            <div className="field-row">
+              <label>
+                Your name
+                <input name="name" autoComplete="name" required maxLength={100} />
+              </label>
+              <label>
+                Work email
+                <input name="email" type="email" autoComplete="email" required maxLength={200} />
+              </label>
+            </div>
+            <label>
+              Company (optional)
+              <input name="company" autoComplete="organization" maxLength={150} />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows={5} required maxLength={4000} />
+            </label>
+            {/* Hidden from people; bots fill it in. */}
+            <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <div className="form-foot">
+              <button className="button" disabled={status.state === "sending"}>
+                {status.state === "sending" ? "Sending…" : "Send message"}
+              </button>
+              <p className="form-status" role="status">
+                {status.state === "sent" && "Message sent. I’ll reply to the email you gave."}
+                {status.state === "failed" && (
+                  <>
+                    The form couldn’t send. <a href={status.mailto}>Send this message from your email app</a> instead.
+                  </>
+                )}
+              </p>
+            </div>
+          </form>
+
           <ul className="channels">
             <li>
+              <span>Email</span>
               <a href={`mailto:${person.email}`}>{person.email}</a>
               <button type="button" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
             </li>
             <li>
-              <a href={person.whatsapp} target="_blank" rel="noopener">WhatsApp {person.phone}</a>
+              <span>WhatsApp</span>
+              <a href={person.whatsapp} target="_blank" rel="noopener">{person.phone}</a>
             </li>
             <li>
-              <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn profile</a>
+              <span>LinkedIn</span>
+              <a href={person.linkedin} target="_blank" rel="noopener">linkedin.com/in/asadmujeeb</a>
             </li>
             <li>
-              <a href={person.resume} target="_blank" rel="noopener">Download resume (PDF)</a>
+              <span>Resume</span>
+              <a href={person.resume} target="_blank" rel="noopener">Download PDF</a>
             </li>
           </ul>
         </div>
-
-        <form onSubmit={submit}>
-          <label>
-            Your name
-            <input name="name" autoComplete="name" required maxLength={100} />
-          </label>
-          <label>
-            Work email
-            <input name="email" type="email" autoComplete="email" required maxLength={200} />
-          </label>
-          <label>
-            Company (optional)
-            <input name="company" autoComplete="organization" maxLength={150} />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows={4} required maxLength={4000} />
-          </label>
-          {/* Hidden from people; bots fill it in. */}
-          <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button className="button dark" disabled={status.state === "sending"}>
-            {status.state === "sending" ? "Sending…" : "Send message"}
-          </button>
-          <p className="form-status" role="status">
-            {status.state === "sent" && "Message sent. I’ll reply to the email you gave."}
-            {status.state === "failed" && (
-              <>
-                The form couldn’t send. <a href={status.mailto}>Send this message from your email app</a> instead.
-              </>
-            )}
-          </p>
-        </form>
       </div>
     </section>
   );

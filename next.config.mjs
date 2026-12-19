@@ -1,7 +1,7 @@
 /** Old Flask URLs keep working, so links already shared don't break. */
 const moved = {
   "/about": "/#about",
-  "/projects": "/#work",
+  "/projects": "/#projects",
   "/experience": "/#experience",
   "/certifications": "/#credentials",
   "/volunteer": "/#volunteer",
