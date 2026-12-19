@@ -3,7 +3,7 @@
 export const person = {
   name: "Asad Mujeeb",
   role: "Data Analyst and BI Engineer",
-  email: "asadmujeeb559@gmail.com",
+  email: "asad.mujeeb.ai@gmail.com",
   phone: "+92 316 6328876",
   whatsapp: "https://wa.me/923166328876?text=" + encodeURIComponent("Hi Asad, I saw your portfolio and would like to talk."),
   linkedin: "https://linkedin.com/in/asadmujeeb",
@@ -13,40 +13,36 @@ export const person = {
 
 export const nav = [
   { href: "#work", label: "Work" },
+  { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
+  { href: "#volunteer", label: "Volunteer" },
   { href: "#credentials", label: "Credentials" },
   { href: "#contact", label: "Contact" },
 ];
 
 export const proof = [
   { figure: "300+", text: "qualified B2B leads a day from an automation I built at Blue Cascade" },
+  { figure: "50", text: "apps in the portfolio I build analytics and automation for" },
   { figure: "18%", text: "higher user engagement after my traffic analysis at AI Neuralz" },
-  { figure: "10+", text: "apps and games whose funnels, retention and revenue I analyze" },
   { figure: "500+", text: "students reached as a Microsoft Learn Student Ambassador lead" },
 ];
 
-export const services = [
+export const skills = [
   {
-    title: "Product and app analytics",
-    text: "Funnels, cohorts, retention, ARPU, ARPDAU and LTV, so product teams know what to fix next.",
-    tools: ["GA4", "Firebase", "SQL", "Python"],
+    title: "App and marketing analytics",
+    text: "Events tracking, funnels, cohorts, retention, ARPU, ARPDAU and LTV, so product and growth teams know what to fix next.",
+    tools: ["Firebase", "Google Analytics 4", "Google Play Console", "Google Ads", "Google AdMob", "Events Tracking"],
   },
   {
-    title: "Dashboards leaders use",
+    title: "Dashboards and reporting",
     text: "Clean data models and reports that answer the question in the meeting, not a week later.",
-    tools: ["Power BI", "DAX", "Tableau", "Looker Studio", "Excel"],
+    tools: ["Looker Studio", "Power BI", "DAX", "Tableau", "Excel"],
   },
   {
     title: "Automation and machine learning",
-    text: "Pipelines that remove manual reporting, plus models that predict what happens next.",
-    tools: ["n8n", "Pandas", "scikit-learn", "PostgreSQL", "MySQL", "RAG"],
+    text: "Pipelines that remove manual reporting and repetitive work, plus models that predict what happens next.",
+    tools: ["n8n", "Python", "SQL", "Pandas", "scikit-learn", "PostgreSQL", "MySQL"],
   },
-];
-
-export const toolbox = [
-  "Python", "SQL", "Power BI", "DAX", "Tableau", "Looker Studio", "Excel", "GA4", "Firebase", "n8n",
-  "Pandas", "scikit-learn", "PostgreSQL", "MySQL", "Streamlit", "LangChain", "OpenAI", "RAG",
-  "Selenium", "Power Query", "Google Sheets API", "REST APIs",
 ];
 
 export const strengths = [
@@ -57,27 +53,30 @@ export const strengths = [
   "Data literacy coaching for teams",
 ];
 
-export const featured = [
+export const keyProjects = [
   {
-    title: "AI calling agent and lead automation",
-    text: "n8n workflows take leads from Google Ads and hand them to an AI agent that makes pre-proposal, post-proposal and follow-up calls.",
-    result: "300+ leads a day handled with no manual effort",
-    tools: ["n8n", "Python", "Selenium", "Webhooks", "REST APIs"],
-    flow: ["Google Ads leads", "n8n workflows", "AI agent calls"],
+    title: "One View: centralized analytics and automation system",
+    text: "An end-to-end system that brings Google Ads, Google Analytics 4, Google AdMob and Firebase Analytics into one place. Using n8n, Python and other tools, I automated data collection, reporting, performance monitoring, alerting and custom report generation, giving teams a unified view of multiple ad accounts and app performance.",
+    result: "One view of every ad account and app, for faster decisions",
+    tools: ["Google Ads", "GA4", "Google AdMob", "Firebase Analytics", "n8n", "Python"],
   },
   {
-    title: "App monetization KPI tracker",
-    text: "A Python framework that pulls revenue and retention metrics from Firebase and GA4 and publishes them to a live dashboard for product teams.",
-    result: "Real-time monetization visibility across 10+ apps",
-    tools: ["Firebase", "GA4", "Python", "Google Sheets API"],
-    flow: ["Firebase and GA4", "Python KPI model", "Live dashboard"],
+    title: "Revenue adjustment tracking automation",
+    text: "An n8n automation that finds and tracks revenue deductions and adjustments across Google AdMob ad units. It shows which ad units lose revenue, so the team can investigate discrepancies and recover or prevent losses.",
+    result: "Thousands of dollars in potential revenue losses recovered or prevented",
+    tools: ["n8n", "Google AdMob"],
   },
   {
-    title: "Ask-your-data chatbot",
-    text: "A retrieval-augmented chatbot that lets non-technical users query internal databases and dashboards in plain English.",
-    result: "40% less manual reporting, using n8n refresh and alert workflows",
-    tools: ["LangChain", "OpenAI", "n8n", "RAG"],
-    flow: ["Plain-English question", "Retrieval over company data", "Grounded answer"],
+    title: "Localization automation tool",
+    text: "ASO specialists were spending about 3.5 to 4 hours localizing app store listings and fitting content to each character limit. I built a custom tool that does the whole process while keeping every listing accurate and within its limits.",
+    result: "3.5–4 hours of work cut to 15–20 minutes",
+    tools: ["ASO", "App store listings", "Custom tool"],
+  },
+  {
+    title: "Firebase Cloud Messaging broadcasting software",
+    text: "Scheduling notifications in Firebase Cloud Messaging one app at a time took several minutes each, which does not scale across a portfolio of around 50 apps. I built software where the team adds a JSON configuration and broadcasts or schedules one notification across many apps at once.",
+    result: "One notification to around 50 apps in seconds",
+    tools: ["Firebase Cloud Messaging", "JSON", "Custom software"],
   },
 ];
 
@@ -93,12 +92,13 @@ export const projects = [
 
 export const experience = [
   {
-    role: "Data Analyst, Games and Apps",
+    role: "Data Analyst, Apps",
     company: "Dream Edge Technologies",
     url: "https://topedgetechnologies.com/",
+    logo: { src: "/images/logo-dream-edge.webp", w: 225, h: 225 },
     period: "Mar 2026 to present",
     points: [
-      "Analyze app and game performance in Firebase Analytics and GA4 across a portfolio of 10+ apps",
+      "Analyze app performance in Firebase Analytics and GA4 across a portfolio of around 50 apps",
       "Build funnel, retention and cohort frameworks to improve onboarding and engagement",
       "Monitor Ads, IAPs, subscriptions, ARPU, ARPDAU and LTV by geography",
       "Deliver weekly cohort reports with growth opportunities for product teams",
@@ -108,6 +108,7 @@ export const experience = [
     role: "Machine Learning Engineer",
     company: "Blue Cascade Pakistan",
     url: "https://bluecascade.org/",
+    logo: { src: "/images/logo-blue-cascade.webp", w: 227, h: 120 },
     period: "Mar 2025 to Mar 2026",
     points: [
       "Built an AI calling agent and its end-to-end data pipelines with n8n",
@@ -120,6 +121,7 @@ export const experience = [
     role: "Business Intelligence Analyst",
     company: "AI Neuralz",
     url: "https://www.linkedin.com/company/ai-neuralz/",
+    logo: { src: "/images/logo-ai-neuralz.webp", w: 200, h: 200 },
     period: "May 2024 to Oct 2024",
     points: [
       "Analyzed 50K+ daily sessions for the HDHub4u streaming platform and raised engagement by 18%",
@@ -131,6 +133,7 @@ export const experience = [
     role: "Data Analytics and Visualization job simulation",
     company: "Accenture North America on Forage",
     url: "https://www.theforage.com/simulations",
+    logo: null as { src: string; w: number; h: number } | null,
     period: "Jun 2024 to Jul 2024",
     points: ["Cleaned and modeled 7 datasets and presented content-trend findings to a simulated client"],
   },
@@ -157,19 +160,23 @@ export const education = {
   gpa: "3.56 / 4.0",
 };
 
-export const community = [
+export const volunteer = [
   {
     org: "The Youth Matrix",
     role: "Data Analytics Lead",
     period: "May 2025 to Feb 2026",
-    text: "Ran an online fellowship in Power BI, SQL, Tableau and Excel, with hands-on projects and progress tracking.",
-    image: "/images/youth-matrix.webp",
+    text: "Ran an online fellowship in Power BI, SQL, Tableau and Excel, with hands-on projects and progress tracking for the participants.",
+    logo: { src: "/images/logo-youth-matrix.webp", w: 240, h: 240 },
+    poster: { src: "/images/youth-matrix-announcement.webp", w: 800, h: 1000, alt: "Announcement poster naming Asad Mujeeb as Data Analytics Lead at The Youth Matrix" },
+    photo: { src: "/images/youth-matrix.webp", w: 1200, h: 900, alt: "The Youth Matrix team group photo" },
   },
   {
     org: "Microsoft Learn Student Ambassadors",
-    role: "Data Analytics Lead, Multan",
+    role: "Data Analytics Lead, Multan chapter",
     period: "Aug 2024 to Apr 2025",
     text: "Led study jams and workshops, mentored peers, and organized a career counseling event with industry experts.",
-    image: "/images/mlsa.webp",
+    logo: { src: "/images/logo-mlsa.webp", w: 240, h: 227 },
+    poster: { src: "/images/mlsa-announcement.webp", w: 720, h: 902, alt: "Announcement poster naming Asad Mujeeb as Microsoft Learn Student Ambassador Data Analytics Lead, Multan" },
+    photo: { src: "/images/mlsa.webp", w: 1200, h: 900, alt: "Microsoft Learn Student Ambassadors Multan group photo" },
   },
 ];

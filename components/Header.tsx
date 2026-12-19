@@ -14,8 +14,6 @@ export default function Header() {
       const contact = document.getElementById("contact");
       const atContact = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.6 : false;
       setDock(window.scrollY > 420 && !atContact);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      document.documentElement.style.setProperty("--progress", String(max > 0 ? window.scrollY / max : 0));
     };
     onScroll();
     window.addEventListener("keydown", onKey);
@@ -40,14 +38,11 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <a className="button small" href={person.resume} target="_blank" rel="noopener">
-            Resume
-          </a>
+          <a className="button small" href="#contact">Hire me</a>
           <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>
         </div>
-        <div className="progress" aria-hidden="true" />
       </header>
 
       <div className={dock ? "dock show" : "dock"} inert={!dock}>

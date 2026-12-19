@@ -7,7 +7,7 @@ import { siteUrl } from "@/lib/site";
 
 const title = `${person.name} | ${person.role}`;
 const description =
-  "Data analyst in Multan, Pakistan building analytics, Power BI and Tableau dashboards, and n8n automations. Open to full-time and freelance work.";
+  "Data analyst in Multan, Pakistan building app analytics, Looker Studio, Power BI and Tableau dashboards, and n8n automations. Open to full-time and freelance work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#16228a" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -1,12 +1,11 @@
 # Asad Mujeeb — Portfolio
 
-Next.js 16 + React 19 + three.js. Deploys to Vercel with zero config.
+Next.js 16 + React 19. Deploys to Vercel with zero config.
 
 ## Highlights
-- Interactive 3D data field in the hero (raw data → segments → trend → funnel), drag to rotate, scroll and mouse parallax
-- 3D tool sphere, glare-tilt cards, count-up results, scroll progress bar
+- Clean, light, fast design with one accent color; works from phones to wide desktops
 - Conversion-first: Hire me / resume above the fold, mobile action dock (Email, WhatsApp, Resume), contact form with mailto fallback
-- Mobile-first, keyboard accessible, respects `prefers-reduced-motion`, 3D degrades gracefully without WebGL
+- Key projects, skills, experience with company logos, volunteer section with posters and photos, awards and certificates
 - SEO: metadata, Open Graph image, JSON-LD, sitemap, robots; old Flask URLs redirect to the new sections
 
 ## Develop

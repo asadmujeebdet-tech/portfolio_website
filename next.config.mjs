@@ -4,7 +4,7 @@ const moved = {
   "/projects": "/#work",
   "/experience": "/#experience",
   "/certifications": "/#credentials",
-  "/volunteer": "/#community",
+  "/volunteer": "/#volunteer",
   "/contact": "/#contact",
   "/static/Asad_Mujeeb_Resume.pdf": "/Asad_Mujeeb_Resume.pdf",
 };

@@ -15,7 +15,6 @@
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.187.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/figtree": "^5.3.1"
   },
@@ -23,7 +22,6 @@
     "typescript": "^7.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/node": "^22",
-    "@types/three": "^0.187.0"
+    "@types/node": "^22"
   }
 }
