@@ -1,8 +1,9 @@
 # Asad Mujeeb — Portfolio
 
-Next.js 16 + React 19. Deploys to Vercel with zero config.
+Next.js 16 + React 19 + three.js. Deploys to Vercel with zero config.
 
 ## Highlights
+- Hero with a 3D animated bar chart (three.js) that rises and draws a trend line; falls back to a static chart without WebGL and respects reduced motion
 - Dark, recruiter-friendly design: every section shares one aligned two-column layout; works from phones to wide desktops
 - Conversion-first: Hire me / resume above the fold, mobile action dock (Email, WhatsApp, Resume), contact form with mailto fallback
 - Key projects, skills, experience with company logos, volunteer section with posters and photos, awards and certificates

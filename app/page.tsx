@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Contact from "@/components/Contact";
+import DataScene from "@/components/DataScene";
+import MoreProjects from "@/components/MoreProjects";
 import Header from "@/components/Header";
 import {
-  awards, certifications, education, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
+  awards, certifications, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
 } from "@/lib/data";
 
 const external = { target: "_blank", rel: "noopener" } as const;
@@ -44,23 +46,17 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className="profile" aria-label="Profile summary">
-              <Image
-                src="/images/asad.webp"
-                alt={`Portrait of ${person.name}`}
-                width={900}
-                height={1200}
-                sizes="(max-width: 920px) 90vw, 380px"
-                priority
-              />
-              <dl>
-                <div><dt>Currently</dt><dd>{current.role} at {current.company}</dd></div>
-                <div><dt>Based in</dt><dd>{person.location}</dd></div>
-                <div><dt>Education</dt><dd>{education.degree}, {education.school.replace(", Multan", "")}</dd></div>
-                <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
-                <div><dt>Phone</dt><dd><a href={person.whatsapp} {...external}>{person.phone}</a></dd></div>
-              </dl>
-            </aside>
+            <DataScene />
+          </div>
+
+          <div className="wrap profile-bar">
+            <Image className="avatar" src="/images/asad.webp" alt={`Portrait of ${person.name}`} width={900} height={1200} sizes="88px" priority />
+            <dl>
+              <div><dt>Currently</dt><dd>{current.role} at {current.company}</dd></div>
+              <div><dt>Based in</dt><dd>{person.location}</dd></div>
+              <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+              <div><dt>Phone</dt><dd><a href={person.whatsapp} {...external}>{person.phone}</a></dd></div>
+            </dl>
           </div>
         </section>
 
@@ -107,17 +103,7 @@ export default function Home() {
             ))}
           </div>
 
-          <h3 className="sub">More projects</h3>
-          <ul className="more">
-            {projects.map((p) => (
-              <li key={p.title}>
-                <h4>{p.title}</h4>
-                <p className="more-result">{p.result}</p>
-                <p>{p.text}</p>
-                <p className="more-tools">{p.tools}</p>
-              </li>
-            ))}
-          </ul>
+          <MoreProjects items={projects} />
         </Section>
 
         <Section id="skills" title="Skills" intro="The tools and methods I use every day.">
@@ -134,6 +120,23 @@ export default function Home() {
           </div>
           <h3 className="sub">How I work with people</h3>
           <ul className="strengths">{strengths.map((s) => <li key={s}>{s}</li>)}</ul>
+        </Section>
+
+        <Section id="education" title="Education" intro="Academic background and results.">
+          <ol className="edu">
+            {educationHistory.map((e) => (
+              <li key={e.degree}>
+                <div>
+                  <h3>{e.degree}</h3>
+                  {e.school && <p>{e.url ? <a href={e.url} {...external}>{e.school}</a> : e.school}</p>}
+                </div>
+                <div className="edu-meta">
+                  <strong>{e.headline}</strong>
+                  <span>{e.detail}, {e.period}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Section id="volunteer" title="Volunteer work" intro="Free training, mentoring and community leadership for people learning data.">
@@ -159,13 +162,8 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="credentials" title="Credentials" intro="Education, certificates and awards.">
-          <div className="education">
-            <h3>{education.degree}</h3>
-            <p><a href={education.url} {...external}>{education.school}</a>, {education.period}. GPA {education.gpa}.</p>
-          </div>
-
-          <h3 className="sub">Certifications</h3>
+        <Section id="credentials" title="Credentials" intro="Certificates and awards.">
+          <h3 className="sub first">Certifications</h3>
           <ul className="certs">
             {certifications.map((c) => (
               <li key={c.name}>

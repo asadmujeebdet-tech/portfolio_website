@@ -15,6 +15,7 @@ export const nav = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#volunteer", label: "Volunteer" },
   { href: "#credentials", label: "Credentials" },
   { href: "#contact", label: "Contact" },
@@ -129,14 +130,6 @@ export const experience = [
       "Delivered weekly insight reports and executive presentations",
     ],
   },
-  {
-    role: "Data Analytics and Visualization job simulation",
-    company: "Accenture North America on Forage",
-    url: "https://www.theforage.com/simulations",
-    logo: null as { src: string; w: number; h: number } | null,
-    period: "Jun 2024 to Jul 2024",
-    points: ["Cleaned and modeled 7 datasets and presented content-trend findings to a simulated client"],
-  },
 ];
 
 export const awards = [
@@ -152,13 +145,32 @@ export const certifications = [
   { name: "AI and Big Data Training", issuer: "NAVTTC", date: "", url: "" },
 ];
 
-export const education = {
-  degree: "BSc Information and Communication Technology",
-  school: "Bahauddin Zakariya University, Multan",
-  url: "https://bzu.edu.pk/",
-  period: "2021 to 2025",
-  gpa: "3.56 / 4.0",
-};
+export const educationHistory = [
+  {
+    degree: "BSc Information and Communication Technology",
+    school: "Bahauddin Zakariya University, Multan",
+    url: "https://bzu.edu.pk/",
+    period: "2021 to 2025",
+    headline: "3.56 / 4.0",
+    detail: "GPA",
+  },
+  {
+    degree: "FSc Pre-Engineering",
+    school: "",
+    url: "",
+    period: "2019 to 2021",
+    headline: "91.8%",
+    detail: "1010 of 1100 marks",
+  },
+  {
+    degree: "Matric Science",
+    school: "",
+    url: "",
+    period: "2017 to 2019",
+    headline: "93.8%",
+    detail: "1032 of 1100 marks",
+  },
+];
 
 export const volunteer = [
   {
