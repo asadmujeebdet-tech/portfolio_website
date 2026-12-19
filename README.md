@@ -17,8 +17,12 @@ npm run dev
 All content lives in `lib/data.ts`.
 
 ## Deploy on Vercel
-1. Import this repo in Vercel (framework is auto-detected as Next.js, Node 22).
-2. Set environment variables from `.env.example`:
-   - `RESEND_API_KEY` — enables the contact form (https://resend.com). Without it the form falls back to the visitor's email app.
-   - `CONTACT_TO`, `CONTACT_FROM` (optional), `NEXT_PUBLIC_SITE_URL` (your final domain, for SEO/OG).
-3. Deploy.
+No environment variables are needed.
+1. Import this repo in Vercel (Next.js and Node 22 are auto-detected).
+2. Deploy.
+
+**Contact form:** messages are emailed to the address in `lib/data.ts` through FormSubmit. The first
+submission after going live sends an activation email to that inbox. Click the confirm link once, and every
+later message arrives normally.
+
+Build: `npm run build` · Start: `npm start`

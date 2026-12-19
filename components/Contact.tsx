@@ -25,12 +25,23 @@ export default function Contact() {
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setStatus({ state: "sending" });
     try {
-      const res = await fetch("/api/contact", {
+      if (data.website) { form.reset(); setStatus({ state: "sent" }); return; } // honeypot: bots only
+      const res = await fetch(`https://formsubmit.co/ajax/${person.email}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          company: data.company || "not given",
+          message: data.message,
+          _subject: `Portfolio enquiry from ${data.name}`,
+          _replyto: data.email,
+          _captcha: "false",
+          _template: "table",
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || String(result.success) !== "true") throw new Error(String(res.status));
       form.reset();
       setStatus({ state: "sent" });
     } catch {
