@@ -6,6 +6,8 @@ import { nav, person } from "@/lib/data";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [dock, setDock] = useState(false);
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -14,6 +16,7 @@ export default function Header() {
       const contact = document.getElementById("contact");
       const atContact = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.6 : false;
       setDock(window.scrollY > 420 && !atContact);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener("keydown", onKey);
@@ -24,16 +27,35 @@ export default function Header() {
     };
   }, []);
 
+  // Highlight the link for the section currently in view.
+  useEffect(() => {
+    const sections = nav.map((n) => document.getElementById(n.href.slice(1))).filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    sections.forEach((el) => io.observe(el));
+    const top = () => window.scrollY < 200 && setActive("");
+    window.addEventListener("scroll", top, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", top); };
+  }, []);
+
   return (
     <>
-      <header className="header">
+      <header className={scrolled ? "header scrolled" : "header"}>
         <div className="wrap header-row">
           <a href="#top" className="brand" onClick={() => setOpen(false)}>
             {person.name}
           </a>
           <nav id="menu" className={open ? "menu open" : "menu"} aria-label="Primary">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            {nav.map((item, i) => (
+              <a
+                key={item.href}
+                href={item.href}
+                style={{ "--i": i } as React.CSSProperties}
+                aria-current={active === item.href.slice(1) ? "true" : undefined}
+                onClick={() => setOpen(false)}
+              >
                 {item.label}
               </a>
             ))}

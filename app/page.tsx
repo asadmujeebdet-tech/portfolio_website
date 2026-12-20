@@ -199,14 +199,14 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-grid">
           <div className="foot-about">
-            <p className="foot-name">{person.name}</p>
+            <h2>{person.name}</h2>
             <p>{person.role}</p>
-            <p className="foot-note">Building app analytics, dashboards and automations. Open to full-time roles and freelance projects.</p>
+            <p className="foot-note">Open to full-time roles and freelance projects.</p>
             <a className="button small" href={person.resume} {...external}>Download resume</a>
           </div>
           <nav aria-label="Footer">
-            <h2>Explore</h2>
-            <ul>
+            <h2>Navigate</h2>
+            <ul className="foot-nav">
               {nav.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
             </ul>
           </nav>
@@ -214,7 +214,7 @@ export default function Home() {
             <h2>Contact</h2>
             <ul>
               <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
-              <li><a href={person.whatsapp} {...external}>{person.phone} (WhatsApp)</a></li>
+              <li><a href={person.whatsapp} {...external}>{person.phone}</a></li>
               <li><a href={person.linkedin} {...external}>LinkedIn</a></li>
               <li>{person.location}</li>
             </ul>

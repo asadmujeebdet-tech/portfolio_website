@@ -154,11 +154,11 @@ export const educationHistory = [
     url: "https://bzu.edu.pk/",
     period: "2021 to 2025",
     headline: "3.56 / 4.0",
-    detail: "GPA",
+    detail: "CGPA",
   },
   {
     degree: "FSc Pre-Engineering",
-    school: "",
+    school: "Muslim College",
     url: "",
     period: "2019 to 2021",
     headline: "91.8%",
@@ -166,7 +166,7 @@ export const educationHistory = [
   },
   {
     degree: "Matric Science",
-    school: "",
+    school: "Muslim School",
     url: "",
     period: "2017 to 2019",
     headline: "93.8%",
