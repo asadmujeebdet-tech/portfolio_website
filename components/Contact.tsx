@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { person } from "@/lib/data";
 
-type Status = { state: "idle" | "sending" | "sent" } | { state: "failed"; mailto: string };
+type Status = { state: "idle" } | { state: "opened"; mailto: string };
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -19,38 +19,15 @@ export default function Contact() {
     }
   }
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
+  // Sends the message by opening the visitor's email app with everything filled in, addressed to me.
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    setStatus({ state: "sending" });
-    try {
-      if (data.website) { form.reset(); setStatus({ state: "sent" }); return; } // honeypot: bots only
-      const res = await fetch(`https://formsubmit.co/ajax/${person.email}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          company: data.company || "not given",
-          message: data.message,
-          _subject: `Portfolio enquiry from ${data.name}`,
-          _replyto: data.email,
-          _captcha: "false",
-          _template: "table",
-        }),
-      });
-      const result = await res.json().catch(() => ({}));
-      if (!res.ok || String(result.success) !== "true") throw new Error(String(res.status));
-      form.reset();
-      setStatus({ state: "sent" });
-    } catch {
-      const body = `${data.message}\n\n${data.name}\n${data.email}`;
-      setStatus({
-        state: "failed",
-        mailto: `mailto:${person.email}?subject=${encodeURIComponent("Opportunity for Asad")}&body=${encodeURIComponent(body)}`,
-      });
-    }
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (data.website) return; // honeypot: bots only
+    const lines = [data.message, "", `${data.name}${data.company ? `, ${data.company}` : ""}`, data.email];
+    const mailto = `mailto:${person.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${data.name}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    setStatus({ state: "opened", mailto });
+    window.location.href = mailto;
   }
 
   return (
@@ -79,19 +56,17 @@ export default function Contact() {
             </label>
             <label>
               Message
-              <textarea name="message" rows={5} required maxLength={4000} />
+              <textarea name="message" rows={5} required maxLength={1500} />
             </label>
             {/* Hidden from people; bots fill it in. */}
             <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-foot">
-              <button className="button" disabled={status.state === "sending"}>
-                {status.state === "sending" ? "Sending…" : "Send message"}
-              </button>
+              <button className="button">Send by email</button>
               <p className="form-status" role="status">
-                {status.state === "sent" && "Message sent. I’ll reply to the email you gave."}
-                {status.state === "failed" && (
+                {status.state === "opened" && (
                   <>
-                    The form couldn’t send. <a href={status.mailto}>Send this message from your email app</a> instead.
+                    Your email app should open with the message ready. If it didn’t,{" "}
+                    <a href={status.mailto}>click here</a> or write to {person.email}.
                   </>
                 )}
               </p>

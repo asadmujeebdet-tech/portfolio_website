@@ -16,8 +16,8 @@ export default function MoreProjects({ items }: { items: Item[] }) {
         {items.map((p) => (
           <li key={p.title}>
             <h4>{p.title}</h4>
-            <p className="more-result">{p.result}</p>
             <p>{p.text}</p>
+            <p className="outcome"><span>Result</span>{p.result}</p>
             <p className="more-tools">{p.tools}</p>
           </li>
         ))}

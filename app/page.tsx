@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Contact from "@/components/Contact";
-import DataScene from "@/components/DataScene";
 import MoreProjects from "@/components/MoreProjects";
 import Header from "@/components/Header";
 import {
-  awards, certifications, heroSkills, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
+  awards, certifications, heroSkills, nav, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
 } from "@/lib/data";
 
 const external = { target: "_blank", rel: "noopener" } as const;
@@ -49,11 +48,19 @@ export default function Home() {
               </div>
             </div>
 
-            <DataScene />
+            <div className="hero-photo">
+              <Image
+                src="/images/asad.webp"
+                alt={`Portrait of ${person.name}`}
+                width={900}
+                height={1200}
+                sizes="(max-width: 920px) 260px, 360px"
+                priority
+              />
+            </div>
           </div>
 
           <div className="wrap profile-bar">
-            <Image className="avatar" src="/images/asad.webp" alt={`Portrait of ${person.name}`} width={900} height={1200} sizes="88px" priority />
             <dl>
               <div><dt>Currently</dt><dd>{current.role} at {current.company}</dd></div>
               <div><dt>Based in</dt><dd>{person.location}</dd></div>
@@ -98,9 +105,9 @@ export default function Home() {
           <div className="stack">
             {keyProjects.map((f) => (
               <article key={f.title} className="card project">
-                <p className="result">{f.result}</p>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>
+                <p className="outcome"><span>Result</span>{f.result}</p>
                 <ul className="tags">{f.tools.map((t) => <li key={t}>{t}</li>)}</ul>
               </article>
             ))}
@@ -189,16 +196,33 @@ export default function Home() {
 
         <Contact />
       </main>
-      <footer>
-        <div className="wrap">
-          <p>{person.name}, {person.role}. {person.location}.</p>
-          <ul className="foot-links" aria-label="Contact links">
-            <li><a href={`mailto:${person.email}`}>Email</a></li>
-            <li><a href={person.linkedin} {...external}>LinkedIn</a></li>
-            <li><a href={person.whatsapp} {...external}>WhatsApp</a></li>
-            <li><a href={person.resume} {...external}>Resume</a></li>
-            <li><a href="#top">Back to top</a></li>
-          </ul>
+      <footer className="footer">
+        <div className="wrap footer-grid">
+          <div className="foot-about">
+            <p className="foot-name">{person.name}</p>
+            <p>{person.role}</p>
+            <p className="foot-note">Building app analytics, dashboards and automations. Open to full-time roles and freelance projects.</p>
+            <a className="button small" href={person.resume} {...external}>Download resume</a>
+          </div>
+          <nav aria-label="Footer">
+            <h2>Explore</h2>
+            <ul>
+              {nav.map((n) => <li key={n.href}><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div>
+            <h2>Contact</h2>
+            <ul>
+              <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+              <li><a href={person.whatsapp} {...external}>{person.phone} (WhatsApp)</a></li>
+              <li><a href={person.linkedin} {...external}>LinkedIn</a></li>
+              <li>{person.location}</li>
+            </ul>
+          </div>
+        </div>
+        <div className="wrap footer-base">
+          <p>© {new Date().getFullYear()} {person.name}. All rights reserved.</p>
+          <a href="#top">Back to top</a>
         </div>
       </footer>
     </>

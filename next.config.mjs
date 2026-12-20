@@ -16,14 +16,14 @@ const nextConfig = {
   },
   async headers() {
     const dev = process.env.NODE_ENV !== "production";
-    // The contact form posts to FormSubmit; everything else is served from this site.
+    // Everything is served from this site, so no third-party hosts are allowed.
     const csp = [
       "default-src 'self'",
       `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
-      "connect-src 'self' https://formsubmit.co",
+      "connect-src 'self'",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
