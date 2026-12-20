@@ -9,26 +9,28 @@ const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
 export default function DataScene() {
   const mount = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let dispose = () => {};
     let cancelled = false;
 
-    (async () => {
+    const boot = async () => {
       const THREE = await import("three");
       const el = mount.current;
       if (!el || cancelled) return;
 
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer = new THREE.WebGLRenderer({ antialias: window.innerWidth > 720, alpha: true });
       } catch {
         setFailed(true);
         return;
       }
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth > 720 ? 2 : 1.5));
       el.appendChild(renderer.domElement);
+      setReady(true);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
@@ -169,10 +171,23 @@ export default function DataScene() {
         renderer.dispose();
         renderer.domElement.remove();
       };
-    })().catch(() => setFailed(true));
+    };
+
+    // The 3D library is large, so it loads after the page is interactive and never delays the first paint.
+    const run = () => { boot().catch(() => setFailed(true)); };
+    let handle = 0;
+    const idle = "requestIdleCallback" in window;
+    const schedule = () => {
+      handle = idle ? window.requestIdleCallback(run, { timeout: 2500 }) : window.setTimeout(run, 800);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
 
     return () => {
       cancelled = true;
+      window.removeEventListener("load", schedule);
+      if (idle) window.cancelIdleCallback(handle);
+      else clearTimeout(handle);
       dispose();
     };
   }, []);
@@ -180,7 +195,7 @@ export default function DataScene() {
   return (
     <div className="scene" aria-hidden="true">
       <div ref={mount} className="scene-canvas" />
-      {failed && (
+      {(failed || !ready) && (
         <svg className="scene-fallback" viewBox="0 0 280 160" role="presentation">
           {HEIGHTS.map((h, i) => (
             <rect key={i} x={14 + i * 38} y={150 - h * 32} width="26" height={h * 32} rx="3" fill="#6ea8ff" opacity={0.35 + i * 0.09} />

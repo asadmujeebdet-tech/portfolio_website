@@ -4,7 +4,7 @@ import DataScene from "@/components/DataScene";
 import MoreProjects from "@/components/MoreProjects";
 import Header from "@/components/Header";
 import {
-  awards, certifications, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
+  awards, certifications, heroSkills, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
 } from "@/lib/data";
 
 const external = { target: "_blank", rel: "noopener" } as const;
@@ -40,6 +40,9 @@ export default function Home() {
                 I build the app analytics, dashboards and automations that show teams what to do next. Currently
                 analyzing a portfolio of around 50 apps.
               </p>
+              <ul className="tags hero-tags" aria-label="Key skills">
+                {heroSkills.map((t) => <li key={t}>{t}</li>)}
+              </ul>
               <div className="actions">
                 <a className="button" href={person.resume} {...external}>Download resume</a>
                 <a className="button ghost" href="#contact">Contact me</a>
@@ -189,7 +192,13 @@ export default function Home() {
       <footer>
         <div className="wrap">
           <p>{person.name}, {person.role}. {person.location}.</p>
-          <a href="#top">Back to top</a>
+          <ul className="foot-links" aria-label="Contact links">
+            <li><a href={`mailto:${person.email}`}>Email</a></li>
+            <li><a href={person.linkedin} {...external}>LinkedIn</a></li>
+            <li><a href={person.whatsapp} {...external}>WhatsApp</a></li>
+            <li><a href={person.resume} {...external}>Resume</a></li>
+            <li><a href="#top">Back to top</a></li>
+          </ul>
         </div>
       </footer>
     </>

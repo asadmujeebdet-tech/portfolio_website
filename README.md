@@ -9,10 +9,17 @@ Next.js 16 + React 19 + three.js. Deploys to Vercel with zero config.
 - Key projects, skills, experience with company logos, volunteer section with posters and photos, awards and certificates
 - SEO: metadata, Open Graph image, JSON-LD, sitemap, robots; old Flask URLs redirect to the new sections
 
+## Quality
+- Lighthouse (production build): Accessibility, Best Practices and SEO 100 on mobile and desktop; Performance 100 desktop, about 90 mobile
+- Security headers set in `next.config.mjs`: CSP, HSTS, X-Frame-Options, Permissions-Policy. If you add a third-party script or service, allow its host in the CSP there
+- ESLint and TypeScript run in CI (`.github/workflows/ci.yml`) on every push
+
 ## Develop
 ```bash
 npm ci
-npm run dev
+npm run dev      # local
+npm run lint     # ESLint
+npm run typecheck
 ```
 All content lives in `lib/data.ts`.
 

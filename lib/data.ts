@@ -11,6 +11,8 @@ export const person = {
   resume: "/Asad_Mujeeb_Resume.pdf",
 };
 
+export const heroSkills = ["Firebase", "GA4", "Looker Studio", "Power BI", "SQL", "Python", "n8n"];
+
 export const nav = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
