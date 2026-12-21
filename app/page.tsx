@@ -102,18 +102,40 @@ export default function Home() {
           <ul className="strengths">{strengths.map((s) => <li key={s}>{s}</li>)}</ul>
         </Section>
 
-        <Section id="education" title="Education" intro="Academic background and results.">
+        <Section id="education" title="Education" intro="Computer science, pre-engineering and my graduation thesis.">
           <ol className="edu">
             {educationHistory.map((e) => (
               <li key={e.degree}>
-                <div>
-                  <h3>{e.degree}</h3>
-                  {e.school && <p>{e.url ? <a href={e.url} {...external}>{e.school}</a> : e.school}</p>}
+                <div className="edu-row">
+                  <div>
+                    <h3>{e.degree}</h3>
+                    <p>{e.url ? <a href={e.url} {...external}>{e.school}</a> : e.school}</p>
+                    <p className="period">{e.period}</p>
+                  </div>
+                  <div className="edu-result">
+                    <div className="edu-meta">
+                      <strong>{e.headline}</strong>
+                      <span>{e.detail}</span>
+                    </div>
+                    <span className="grade-seal"><span className="sr">Grade </span>{e.grade}</span>
+                  </div>
                 </div>
-                <div className="edu-meta">
-                  <strong>{e.headline}</strong>
-                  <span>{e.detail}, {e.period}</span>
-                </div>
+                {e.thesis && (
+                  <article id="thesis" className="thesis">
+                    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" fill="none">
+                      <path d="M5 6h34v26H19l-9 7v-7H5Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+                      <path d="M14 25v-6m8 6V12m8 13v-9" stroke="currentColor" strokeWidth="4"/>
+                    </svg>
+                    <div>
+                      <span>{e.thesis.result}</span>
+                      <h4>{e.thesis.title}</h4>
+                      <p>{e.thesis.text}</p>
+                      <ul className="tags" aria-label="Thesis tools">
+                        {e.thesis.tools.split(", ").map(tool => <li key={tool}>{tool}</li>)}
+                      </ul>
+                    </div>
+                  </article>
+                )}
               </li>
             ))}
           </ol>

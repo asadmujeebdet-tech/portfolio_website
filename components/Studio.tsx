@@ -18,34 +18,38 @@ export function Motion() {
 }
 
 export function Portrait() {
-  const [still, setStill] = useState(false);
   return (
-    <div className="portrait" onPointerMove={e => {
-      if (e.pointerType !== "mouse" || still) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.setProperty("--tilt", ((e.clientX - rect.left) / rect.width - .5) * 24 + "deg");
-      e.currentTarget.style.setProperty("--rise", ((e.clientY - rect.top) / rect.height - .5) * -18 + "deg");
-    }} onPointerLeave={e => e.currentTarget.removeAttribute("style")}>
-      <div className="record">
-        <div className="face"><Image src="/images/asad.webp" alt="Asad Mujeeb" width={900} height={1200} priority sizes="(max-width: 700px) 66vw, 410px"/></div>
-        <svg viewBox="0 0 500 500" aria-hidden="true" className="orbit">
-          <circle cx="250" cy="250" r="213" fill="none" stroke="currentColor" strokeWidth="8" strokeDasharray="1 7.03" />
-          <circle cx="250" cy="250" r="232" fill="none" stroke="currentColor" strokeWidth=".7"/>
-          <circle cx="250" cy="18" r="9" fill="currentColor"/>
-          <circle cx="250" cy="482" r="6" fill="currentColor"/>
-        </svg>
-        <svg viewBox="0 0 500 500" aria-hidden="true" className="loop">
-          <path d="M59 319 C-88 515 550 180 443 165" fill="none" stroke="currentColor" strokeWidth="3" />
-          <circle cx="358" cy="265" r="9" fill="currentColor" />
-        </svg>
-        <div className="sun" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{transform:`rotate(${i*15}deg)`}}/>)}</div>
-      </div>
-      <button className="pause" type="button" onClick={e=>{
-        document.documentElement.classList.toggle("paused", !still);
-        e.currentTarget.parentElement?.removeAttribute("style");
-        setStill(!still);
-      }} aria-label={still?"Resume motion":"Pause motion"} title={still?"Resume motion":"Pause motion"}><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={still?"M3 1L15 8L3 15Z":"M3 2h3v12H3zM10 2h3v12h-3z"}/></svg></button>
+    <div className="portrait">
+      <Image
+        src="/images/asad.webp"
+        alt="Asad Mujeeb"
+        width={900}
+        height={1200}
+        priority
+        sizes="(max-width: 720px) 70vw, (max-width: 1100px) 36vw, 435px"
+      />
     </div>
+  );
+}
+
+function MotionControl() {
+  const [paused, setPaused] = useState(false);
+  const label = paused ? "Resume motion" : "Pause motion";
+  return (
+    <button
+      className="pause"
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        document.documentElement.classList.toggle("paused", !paused);
+        setPaused(!paused);
+      }}
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d={paused ? "M3 1L15 8L3 15Z" : "M3 2h3v12H3zM10 2h3v12h-3z"}/>
+      </svg>
+    </button>
   );
 }
 
@@ -104,6 +108,7 @@ export function Work({items}:{items:Project[]}) {
       <div className="story">
         <div className="pager">
           <span>0{index+1} / 0{items.length}</span>
+          <MotionControl />
           <button type="button" aria-label="Previous project" onClick={()=>move(-1)}>←</button>
           <button type="button" aria-label="Next project" onClick={()=>move(1)}>→</button>
         </div>

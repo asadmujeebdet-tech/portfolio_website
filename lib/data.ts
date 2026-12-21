@@ -83,6 +83,13 @@ export const keyProjects = [
   },
 ];
 
+const graduationThesis = {
+  title: "Whatsapp Chat Analyzer",
+  result: "Graduation thesis",
+  text: "I built a Streamlit app that analyzes exported chats to show sentiment trends, map activity by time and forecast message volume.",
+  tools: "Python, NLP, Streamlit",
+};
+
 export const projects = [
   { title: "Customer churn prediction", result: "91% accuracy on 100K telecom records", text: "Random Forest and XGBoost ensemble, deployed as a Streamlit app for business users.", tools: "Python, scikit-learn, Streamlit" },
   { title: "Sales intelligence platform", result: "Automated refresh with row-level security", text: "PostgreSQL and Excel sources combined through Power Query for multi-client reporting.", tools: "Power BI, PostgreSQL, Python" },
@@ -90,7 +97,7 @@ export const projects = [
   { title: "Customer segmentation engine", result: "25% higher campaign conversion", text: "RFM and K-Means on 50K+ customers, feeding personalized marketing.", tools: "Python, scikit-learn, Pandas" },
   { title: "Healthcare readmission analytics", result: "25% fewer 30-day readmissions", text: "Forecasting that flags high-risk patients before discharge.", tools: "Tableau, MySQL, time series" },
   { title: "Brand sentiment analytics", result: "200K+ tweets scored", text: "Sentiment and topic trends visualized for marketing teams.", tools: "Python, NLP, Tableau" },
-  { title: "WhatsApp chat analyzer", result: "Final-year thesis", text: "Sentiment trends, activity heatmaps and volume forecasting from chat exports.", tools: "Python, NLP, Streamlit" },
+  graduationThesis,
 ];
 
 export const experience = [
@@ -149,18 +156,21 @@ export const certifications = [
 
 export const educationHistory = [
   {
-    degree: "BSc Information and Communication Technology",
+    degree: "BSc Computer Science",
     school: "Bahauddin Zakariya University, Multan",
     url: "https://bzu.edu.pk/",
     period: "2021 to 2025",
+    grade: "A+",
     headline: "3.56 / 4.0",
     detail: "CGPA",
+    thesis: graduationThesis,
   },
   {
     degree: "FSc Pre-Engineering",
     school: "Muslim College",
     url: "",
     period: "2019 to 2021",
+    grade: "A+",
     headline: "91.8%",
     detail: "1010 of 1100 marks",
   },
@@ -169,6 +179,7 @@ export const educationHistory = [
     school: "Muslim School",
     url: "",
     period: "2017 to 2019",
+    grade: "A+",
     headline: "93.8%",
     detail: "1032 of 1100 marks",
   },

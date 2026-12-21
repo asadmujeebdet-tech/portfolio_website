@@ -48,7 +48,7 @@ export default function Header() {
             <span aria-hidden="true">AM<span>.</span></span><span className="sr">{person.name}</span>
           </a>
           <nav id="menu" className={open ? "menu open" : "menu"} aria-label="Primary">
-            {nav.filter((item) => ["#projects", "#experience", "#skills", "#contact"].includes(item.href)).map((item, i) => (
+            {nav.filter((item) => ["#projects", "#experience", "#skills", "#education", "#contact"].includes(item.href)).map((item, i) => (
               <a
                 key={item.href}
                 href={item.href}
