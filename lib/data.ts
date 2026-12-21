@@ -58,27 +58,31 @@ export const strengths = [
 
 export const keyProjects = [
   {
+    label: "One View",
     title: "One View analytics dashboard",
-    text: "An end-to-end system that brings Google Ads, Google Analytics 4, Google AdMob and Firebase Analytics into one place. Using n8n, Python and other tools, I automated data collection, reporting, performance monitoring, alerting and custom report generation, giving teams a unified view of multiple ad accounts and app performance.",
-    result: "One view of every ad account and app, for faster decisions",
+    text: "Comparing ad spend, app activity and revenue meant switching between four platforms. I built One View to bring those numbers together by app and ad account. Python and n8n collect the data, generate scheduled reports and alert the team to performance changes.",
+    result: "The team can compare acquisition costs and ad revenue in one dashboard.",
     tools: ["Google Ads", "GA4", "Google AdMob", "Firebase Analytics", "n8n", "Python"],
   },
   {
-    title: "Revenue adjustment tracking automation",
-    text: "An n8n automation that finds and tracks revenue deductions and adjustments across Google AdMob ad units. It shows which ad units lose revenue, so the team can investigate discrepancies and recover or prevent losses.",
-    result: "Ad unit discrepancies flagged for investigation",
+    label: "Revenue tracking",
+    title: "AdMob revenue adjustments",
+    text: "When AdMob adjusts earnings, the account total alone doesn’t tell the team where to look. I built an n8n workflow that tracks deductions by ad unit and flags discrepancies for review.",
+    result: "Each flagged adjustment points to the ad unit that needs investigation.",
     tools: ["n8n", "Google AdMob"],
   },
   {
-    title: "Localization automation tool",
-    text: "ASO specialists were spending about 3.5 to 4 hours localizing app store listings and fitting content to each character limit. I built a custom tool that does the whole process while keeping every listing accurate and within its limits.",
-    result: "3.5–4 hours of work cut to 15–20 minutes",
+    label: "Localization",
+    title: "App store localization",
+    text: "Translating a listing was only half the job. Store specialists also had to shorten each field to fit the store’s character limits. I built a tool that localizes the copy and checks the length of each field before review.",
+    result: "Localization time fell from 3.5–4 hours to 15–20 minutes.",
     tools: ["ASO", "App store listings", "Custom tool"],
   },
   {
-    title: "Firebase Cloud Messaging broadcasting software",
-    text: "Scheduling notifications in Firebase Cloud Messaging one app at a time took several minutes each, which does not scale across a portfolio of around 50 apps. I built software where the team adds a JSON configuration and broadcasts or schedules one notification across many apps at once.",
-    result: "One notification to around 50 apps in seconds",
+    label: "Cloud messaging",
+    title: "Firebase notification broadcaster",
+    text: "Sending the same notification across a portfolio meant repeating the setup in Firebase for every app. I built a tool that reads a JSON configuration so the team can prepare one message, choose the apps and send it immediately or schedule it.",
+    result: "One notification can reach around 50 apps in seconds.",
     tools: ["Firebase Cloud Messaging", "JSON", "Custom software"],
   },
 ];

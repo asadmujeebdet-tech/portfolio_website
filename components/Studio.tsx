@@ -32,35 +32,6 @@ export function Portrait() {
   );
 }
 
-function MotionControl() {
-  const [paused, setPaused] = useState(false);
-  const label = paused ? "Resume motion" : "Pause motion";
-  return (
-    <button
-      className="pause"
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={() => {
-        document.documentElement.classList.toggle("paused", !paused);
-        setPaused(!paused);
-      }}
-    >
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d={paused ? "M3 1L15 8L3 15Z" : "M3 2h3v12H3zM10 2h3v12h-3z"}/>
-      </svg>
-    </button>
-  );
-}
-
-const labels = ["One View","Revenue tracking","Localization","Cloud messaging"];
-const descriptions = [
-  "I connected Google Ads, GA4, AdMob and Firebase Analytics. Python and n8n handle collection, scheduled reports and alerts across accounts.",
-  "I built an n8n workflow that traces AdMob deductions to the affected ad units so the team can investigate individual adjustments.",
-  "Store specialists used to translate listings and check each field by hand. My tool automates localization and keeps the copy within each store’s character limits.",
-  "I built a tool that takes a JSON configuration and lets the team broadcast or schedule one Firebase notification across the app portfolio."
-];
-
 function Artwork({index}:{index:number}) {
   return <svg className="art" viewBox="0 0 460 320" aria-hidden="true">
     {index === 0 && <>
@@ -90,15 +61,30 @@ function Artwork({index}:{index:number}) {
   </svg>;
 }
 
-type Project = {title:string;result:string;tools:string[]};
-export function Work({items}:{items:Project[]}) {
+type Project = {
+  title: string;
+  label: string;
+  text: string;
+  result: string;
+  tools: string[];
+};
+
+function demoRequest(email: string, title: string) {
+  const subject = encodeURIComponent(`Demo request: ${title}`);
+  const body = encodeURIComponent(
+    `Hi Asad,\n\nI saw your portfolio and would like a demo of your project “${title}”. Could you share a few times that work for you?\n\nThanks!`
+  );
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}&body=${body}`;
+}
+
+export function Work({ items, email }: { items: Project[]; email: string }) {
   const [index,setIndex]=useState(0);
   const start=useRef([0,0]);
   const move=(step:number)=>setIndex(i=>(i+step+items.length)%items.length);
   const item=items[index];
   return <>
     <div className="selector" role="group" aria-label="Select a project">
-      {items.map((project,i)=><button key={project.title} type="button" aria-pressed={i===index} onClick={()=>setIndex(i)}><small>0{i+1}</small>{labels[i]}</button>)}
+      {items.map((project,i)=><button key={project.title} type="button" aria-pressed={i===index} onClick={()=>setIndex(i)}><small>0{i+1}</small>{project.label}</button>)}
     </div>
     <div className="showcase" onTouchStart={e=>{start.current=[e.touches[0].clientX,e.touches[0].clientY]}} onTouchEnd={e=>{
       const dx=e.changedTouches[0].clientX-start.current[0];
@@ -108,15 +94,29 @@ export function Work({items}:{items:Project[]}) {
       <div className="story">
         <div className="pager">
           <span>0{index+1} / 0{items.length}</span>
-          <MotionControl />
           <button type="button" aria-label="Previous project" onClick={()=>move(-1)}>←</button>
           <button type="button" aria-label="Next project" onClick={()=>move(1)}>→</button>
         </div>
         <div aria-live="polite" aria-atomic="true"><article key={index}>
-          <h3>{item.title}</h3><p>{descriptions[index]}</p>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
           <strong>{item.result}</strong>
           <p className="toolkit">{item.tools.join("  /  ")}</p>
         </article></div>
+        <div className="demo-request">
+          <span>Demo available on request</span>
+          <a
+            href={demoRequest(email, item.title)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Request via Gmail for ${item.title} (opens a new tab)`}
+          >
+            Request via Gmail
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M2 14L14 2M3 2H14V13"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </>;

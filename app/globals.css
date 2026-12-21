@@ -312,7 +312,7 @@ input:focus, textarea:focus { border-color: var(--accent); outline: 3px solid rg
 }
 .header,.header.scrolled { background:rgb(248 246 239/.95);box-shadow:none }
 .brand {font-size:2rem;letter-spacing:-.1em;font-weight:850}
-.brand span span,.work h2 span,h1 i {color:var(--accent);font-style:normal}
+.brand span span,.work h2 span {color:var(--accent);font-style:normal}
 .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .button,.menu-button {border-radius:40px;transition:transform .24s,background .24s}
 .button:hover {transform:translateY(-3px)}
@@ -323,7 +323,27 @@ input:focus, textarea:focus { border-color: var(--accent); outline: 3px solid rg
 .availability span {color:#858585}
 .availability:before {content:"";width:9px;height:9px;border-radius:50%;background:#16774c;box-shadow:0 0 0 4px #16774c16}
 h1 {font-size:clamp(5rem,10.2vw,9.45rem);line-height:.85;letter-spacing:-.085em;margin:2rem 0 1.7rem;font-weight:800}
-h1 span {display:block;color:var(--accent)}
+/* Reveal whole glyphs even with proportional type. No JavaScript timers. */
+.name-line { display:block; white-space:nowrap; }
+.name-line + .name-line { color:var(--accent); }
+.name-char { position:relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .typed-name { --key-time:105ms; }
+  .name-char {
+    --start:calc(160ms + var(--position) * var(--key-time));
+    animation: type-letter 1ms var(--start) step-end backwards;
+  }
+  .name-char::after {
+    content:""; position:absolute; left:calc(100% + .08em); top:50%;
+    width:.025em; height:.69em; transform:translateY(-50%);
+    background:var(--accent); opacity:0;
+    animation: caret-step var(--key-time) var(--start) step-end;
+  }
+  .name-line:first-child .name-char:last-child::after { animation-duration:calc(2 * var(--key-time)); }
+  .name-line:last-child .name-char:last-child::after { animation:caret-step .34s var(--start) step-end; }
+}
+@keyframes type-letter { from {opacity:0} to {opacity:1} }
+@keyframes caret-step { from {opacity:1} to {opacity:0} }
 .discipline {font:650 clamp(1.3rem,2.3vw,2rem)/1.15 var(--display);letter-spacing:-.04em}
 .bio {max-width:29rem;color:var(--muted);line-height:1.5;margin-top:.85rem;font-size:1.12rem}
 .links {display:flex;gap:1.6rem;align-items:center;margin-top:1.65rem;font-weight:650}
@@ -336,9 +356,8 @@ h1 span {display:block;color:var(--accent)}
   overflow:hidden; border-radius:50%; background:#f6cd35;
 }
 .portrait img {width:110%;max-width:none;position:absolute;left:-5%;top:-10%;filter:saturate(.95) contrast(1.05)}
-.pause,.pager button {width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:50%;cursor:pointer;font:bold 1rem Arial}
-.pause {display:grid;place-items:center}
-.pause:hover,.pager button:hover {background:var(--text);color:var(--bg)}
+.pager button {width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:50%;cursor:pointer;font:bold 1rem Arial}
+.pager button:hover {background:var(--text);color:var(--bg)}
 .proof {background:var(--accent);color:white;border:none}
 .proof span {color:white;line-height:1.32}
 .proof li {border-color:#ffffff4d}
@@ -359,6 +378,19 @@ h1 span {display:block;color:var(--accent)}
 .story p {margin:1rem 0;color:var(--muted);line-height:1.45}
 .story strong {display:block;font:700 1.3rem/1.22 var(--display);color:var(--accent)}
 .story .toolkit {font: .82rem/1.55 var(--mono);margin-bottom:0}
+.demo-request {
+  margin-top:1.2rem; padding-top:.8rem; border-top:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:.1rem 1rem; font-size:.94rem; font-weight:600;
+}
+.demo-request a {
+  display:inline-flex; align-items:center; gap:.5rem; min-height:44px;
+  color:var(--accent); text-decoration:none; font-weight:700;
+}
+.demo-request a:hover { text-decoration:underline; }
+.demo-request svg { transition:transform .2s; }
+.demo-request a:hover svg { transform:translate(2px,-2px); }
+@media (max-width:720px) { .demo-request { scroll-margin-bottom:6rem; } }
 .poster {display:grid;place-items:center;aspect-ratio:1.24;background:var(--accent);color:white;transition:background .45s;overflow:hidden;border-radius:5px}
 .poster-1 {background:#c8bbff;color:#2331a7}
 .poster-2 {background:#fa7042}
@@ -366,13 +398,15 @@ h1 span {display:block;color:var(--accent)}
 .art {width:92%}
 .art text {font:650 18px var(--body);fill:white}
 .art .word {font:800 52px var(--display);letter-spacing:-.05em}
-.trace {stroke-dasharray:22 200;animation:flow 2s infinite linear}
-.bar,.broadcast {transform-box:fill-box;transform-origin:center bottom;animation:growth .85s ease both}
-.lens {animation:scan 3s infinite alternate ease-in-out}
-.broadcast {transform-origin:center;animation:ripple 3s infinite}
+.trace {stroke-dasharray:22 200}
+.work.entered .trace {animation:flow 1.9s linear 2}
+.bar,.broadcast {transform-box:fill-box}
+.work.entered .bar {transform-origin:center bottom;animation:growth .85s ease both}
+.work.entered .lens {animation:scan 2.6s ease-in-out}
+.broadcast {transform-origin:center}
+.work.entered .broadcast {animation:ripple 1.8s ease-out 2}
 .word {animation:arrive .65s ease both}
-.art,.story article,.identity>* ,.entered {animation:arrive .65s cubic-bezier(.22,.75,.24,1) both}
-.identity h1 {animation-delay:.1s}
+.art,.story article,.identity>:not(h1),.entered {animation:arrive .65s cubic-bezier(.22,.75,.24,1) both}
 .identity .discipline {animation-delay:.2s}
 .identity .bio,.identity .links {animation-delay:.29s}
 .jobs li:hover .logo,.volunteer img:hover,.awards img:hover {transform:translateY(-4px) rotate(-2deg)}
@@ -382,15 +416,13 @@ h1 span {display:block;color:var(--accent)}
 .draft-note {color:var(--muted)}
 @keyframes flow {to {stroke-dashoffset:-222}}
 @keyframes growth {from {transform:scaleY(0)}}
-@keyframes scan {from {transform:translateX(-95px)}to {transform:translateX(36px)}}
-@keyframes ripple {0% {transform:scale(.55);opacity:.2}50% {opacity:1}100% {transform:scale(1.1);opacity:0}}
+@keyframes scan {0% {transform:translateX(-95px)} 62% {transform:translateX(36px)} 100% {transform:translateX(0)}}
+@keyframes ripple {0% {transform:scale(.55);opacity:.2}50% {opacity:1}100% {transform:scale(1);opacity:1}}
 @keyframes arrive {from {opacity:0;translate:0 20px}to {opacity:1;translate:0}}
 @keyframes reading {from {transform:scaleX(0)}to {transform:scaleX(1)}}
 @supports (animation-timeline:scroll()) {
  .progress {position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);z-index:31;transform-origin:left;animation:reading linear both;animation-timeline:scroll(root)}
 }
-.paused * {animation:none!important;transition:none!important}
-.paused .progress {display:none}
 @media(max-width:920px){
  .selector button {font-size:.92rem}
  .selector small {display:none}
@@ -420,6 +452,6 @@ h1 span {display:block;color:var(--accent)}
  .dock a:first-child {color:white}
 }
 @media(prefers-reduced-motion:reduce){
- .pause,.progress {display:none}
+ .progress {display:none}
 }
 .links svg{display:block}

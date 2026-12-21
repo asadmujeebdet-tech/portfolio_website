@@ -24,6 +24,27 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
   );
 }
 
+function TypedName({ name }: { name: string }) {
+  // Reserve both lines from first paint and announce the complete name once.
+  const split = name.indexOf(" ");
+  const lines = split < 0 ? [name] : [name.slice(0, split), name.slice(split + 1)];
+  return (
+    <h1 aria-label={name} className="typed-name">
+      {lines.map((word, line) => (
+        <span className="name-line" key={line} aria-hidden="true">
+          {Array.from(word + (line === lines.length - 1 ? "." : "")).map((char, i) => (
+            <span
+              className="name-char"
+              key={i}
+              style={{ "--position": (line ? split + 1 : 0) + i } as React.CSSProperties}
+            >{char}</span>
+          ))}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -35,7 +56,7 @@ export default function Home() {
           <div className="wrap cover">
             <div className="identity">
               <p className="availability">Open to work <span> / </span> {person.location}</p>
-              <h1>Asad <span>Mujeeb<i>.</i></span></h1>
+              <TypedName name={person.name} />
               <p className="discipline">Data Analyst &amp; BI Engineer</p>
               <p className="bio">I study how people use apps, trace changes in ad revenue and build tools that give teams their time back.</p>
               <div className="links">
@@ -61,7 +82,7 @@ export default function Home() {
         <section id="projects" className="section work">
           <div className="wrap">
             <h2>Selected work<span>.</span></h2>
-            <Work items={keyProjects} />
+            <Work items={keyProjects} email={person.email} />
             <MoreProjects items={projects} />
           </div>
         </section>
