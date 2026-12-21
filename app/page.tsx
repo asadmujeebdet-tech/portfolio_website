@@ -1,9 +1,10 @@
+import FunnelDemo from "@/components/FunnelDemo";
 import Image from "next/image";
 import Contact from "@/components/Contact";
 import MoreProjects from "@/components/MoreProjects";
 import Header from "@/components/Header";
 import {
-  awards, certifications, heroSkills, nav, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
+  awards, certifications, nav, educationHistory, experience, keyProjects, person, projects, proof, skills, strengths, volunteer,
 } from "@/lib/data";
 
 const external = { target: "_blank", rel: "noopener" } as const;
@@ -36,16 +37,14 @@ export default function Home() {
               <h1>{person.name}</h1>
               <p className="role">{person.role}</p>
               <p className="lead">
-                I build the app analytics, dashboards and automations that show teams what to do next. Currently
-                analyzing a portfolio of around 50 apps.
+                I track where users drop off across about 50 apps, investigate ad revenue changes
+                and automate reporting with GA4, Firebase and Python.
               </p>
-              <ul className="tags hero-tags" aria-label="Key skills">
-                {heroSkills.map((t) => <li key={t}>{t}</li>)}
-              </ul>
               <div className="actions">
-                <a className="button" href={person.resume} {...external}>Download resume</a>
-                <a className="button ghost" href="#contact">Contact me</a>
+                <a className="button" href="#projects">View case studies ↓</a>
+                <a className="button ghost" href={person.resume} {...external}>Download résumé</a>
               </div>
+              <p className="byline">{current.company} · {person.location}</p>
             </div>
 
             <div className="hero-photo">
@@ -60,13 +59,16 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="wrap profile-bar">
-            <dl>
-              <div><dt>Currently</dt><dd>{current.role} at {current.company}</dd></div>
-              <div><dt>Based in</dt><dd>{person.location}</dd></div>
-              <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
-              <div><dt>Phone</dt><dd><a href={person.whatsapp} {...external}>{person.phone}</a></dd></div>
-            </dl>
+          <div className="wrap spotlight">
+            <div>
+              <span className="kicker">Featured project · Automation</span>
+              <h2>Faster app listing localization</h2>
+              <a href="#localization">See the workflow ↓</a>
+            </div>
+            <div className="time">
+              <span className="kicker">Localization time</span>
+              <strong>3.5–4 hours → <em>15–20 min</em></strong>
+            </div>
           </div>
         </section>
 
@@ -80,6 +82,24 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <Section id="projects" title="Case studies" intro="Explore a sample funnel, then see how I automate reporting and app operations.">
+          <div className="stack">
+            <FunnelDemo />
+            {[keyProjects[2], keyProjects[0], keyProjects[1], keyProjects[3]].map((f) => (
+              <article key={f.title} id={f === keyProjects[2] ? "localization" : undefined} className="card project">
+                <h3>{f.title}</h3>
+                <p className="outcome"><span>Outcome</span>{f.result}</p>
+                <details open={f === keyProjects[2]}>
+                  <summary>How it works</summary>
+                  <p>{f.text}</p>
+                </details>
+                <ul className="tags">{f.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+          <MoreProjects items={projects} />
+        </Section>
 
         <Section id="experience" title="Experience" intro="Where I have worked and what I delivered there.">
           <ol className="jobs">
@@ -99,21 +119,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </Section>
-
-        <Section id="projects" title="Key projects" intro="Systems I built that save time, protect revenue and give teams one source of truth.">
-          <div className="stack">
-            {keyProjects.map((f) => (
-              <article key={f.title} className="card project">
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-                <p className="outcome"><span>Result</span>{f.result}</p>
-                <ul className="tags">{f.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-              </article>
-            ))}
-          </div>
-
-          <MoreProjects items={projects} />
         </Section>
 
         <Section id="skills" title="Skills" intro="The tools and methods I use every day.">

@@ -288,3 +288,52 @@ input:focus, textarea:focus { border-color: var(--accent); outline: 3px solid rg
 .footer-base { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem 2rem; padding-block: 1.2rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
 @media (max-width: 920px) { .footer-grid { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .footer-base { padding-bottom: 6rem; } }
+
+/* Recruiter overview and project explorer */
+.hero-grid { padding-block: clamp(2rem, 4vw, 3.3rem); }
+.hero-photo img { height: auto; width: min(300px, 100%); }
+.byline, .draft-note { color: var(--muted); font-size: .95rem; }
+.byline { margin-top: 1.2rem; }
+.spotlight {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  background: linear-gradient(115deg, #162641, #101928); border: 1px solid #314765;
+  padding: clamp(1.2rem, 3vw, 2.4rem); border-radius: 20px; margin-bottom: 2rem;
+}
+.kicker { font-size: .78rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--accent-strong); }
+.spotlight h2, .time strong { font: 700 clamp(1.4rem, 2.5vw, 2.1rem)/1.2 var(--display); display: block; margin-top: .5rem; }
+.time em { font-style: normal; color: var(--ok); }
+.spotlight a, .project summary { display: inline-block; color: var(--accent-strong); font-weight: 650; padding-block: .55rem; cursor: pointer; }
+.project summary { display: list-item; }
+.project summary:hover { text-decoration: underline; }
+.project { min-width: 0; }
+.demo { background: linear-gradient(150deg,#16253f,#101726); }
+.modes { display: flex; padding: .22rem; background: var(--bg); border-radius: 12px; width: fit-content; }
+.modes button { cursor: pointer; font: 650 1rem var(--body); min-height: 44px; padding-inline: 1.2rem; color: var(--text); background: transparent; border: 0; border-radius: 9px; }
+.modes button[aria-pressed=true] { color: var(--bg); background: var(--accent); }
+.funnel { display: grid; gap: .7rem; padding-block: .6rem; }
+.funnel li { display: grid; align-items: center; gap: .8rem; grid-template-columns: 8.5rem 1fr 3.4rem; font-size: .96rem; }
+.funnel strong { font-variant-numeric: tabular-nums; text-align: right; }
+.funnel div { background: #26354f; border-radius: 5px; }
+.funnel i { display: block; height: 1rem; border-radius: 5px; background: linear-gradient(90deg,#5898ff,#85caff); transition: width .35s ease; }
+.funnel li:last-child i { background: var(--ok); }
+.channels { margin: 0 0 1.5rem; }
+.channels button { min-height: 44px; }
+@media(max-width:920px) {
+  .hero-photo { display: none; }
+  .spotlight { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .hero-grid { padding-block: 1.6rem; }
+  .lead { margin-top: .85rem; }
+  .actions { margin-top: 1.1rem; }
+}
+@media(max-width:540px) {
+  .hero-grid { padding-block: 1.15rem; }
+  .available { font-size: .81rem; margin-bottom: 1rem; }
+  .lead { font-size: 1rem; }
+  .byline { font-size: .82rem; margin-top: .9rem; }
+  .time strong { font-size: clamp(1.05rem,5.6vw,1.5rem); }
+  .kicker { font-size: .69rem; }
+  .funnel li { grid-template-columns: 1fr auto; gap: .3rem; }
+  .funnel div { grid-row: 2; grid-column: 1/-1; }
+  .modes button { padding-inline: .9rem; }
+  .foot-nav { column-gap: 1rem; }
+}

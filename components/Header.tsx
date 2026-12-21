@@ -48,7 +48,7 @@ export default function Header() {
             {person.name}
           </a>
           <nav id="menu" className={open ? "menu open" : "menu"} aria-label="Primary">
-            {nav.map((item, i) => (
+            {nav.filter((item) => ["#projects", "#experience", "#skills", "#contact"].includes(item.href)).map((item, i) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -59,6 +59,7 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            <a href={person.linkedin} target="_blank" rel="noopener" onClick={() => setOpen(false)}>LinkedIn</a>
           </nav>
           <a className="button small" href={person.resume} target="_blank" rel="noopener">Resume</a>
           <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>

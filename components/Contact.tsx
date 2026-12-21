@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { person } from "@/lib/data";
 
-type Status = { state: "idle" } | { state: "opened"; mailto: string };
+type Status = { state: "idle" } | { state: "opened"; gmail: string; mailto: string };
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
@@ -19,15 +19,19 @@ export default function Contact() {
     }
   }
 
-  // Sends the message by opening the visitor's email app with everything filled in, addressed to me.
+  // The visitor reviews and sends the draft in Gmail.
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     if (data.website) return; // honeypot: bots only
-    const lines = [data.message, "", `${data.name}${data.company ? `, ${data.company}` : ""}`, data.email];
-    const mailto = `mailto:${person.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${data.name}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
-    setStatus({ state: "opened", mailto });
-    window.location.href = mailto;
+    const subject = encodeURIComponent(`Portfolio enquiry from ${data.name}`);
+    const body = encodeURIComponent([
+      data.message, "", data.name, data.company, data.email,
+    ].filter((line, i) => i !== 3 || line).join("\n"));
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(person.email)}&su=${subject}&body=${body}`;
+    const mailto = `mailto:${person.email}?subject=${subject}&body=${body}`;
+    setStatus({ state: "opened", gmail, mailto });
+    window.location.assign(gmail);
   }
 
   return (
@@ -39,7 +43,28 @@ export default function Contact() {
         </div>
 
         <div className="body">
-          <form onSubmit={submit}>
+          <ul className="channels">
+            <li>
+              <span>Email</span>
+              <a href={`mailto:${person.email}`}>{person.email}</a>
+              <button type="button" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
+            </li>
+            <li>
+              <span>WhatsApp</span>
+              <a href={person.whatsapp} target="_blank" rel="noopener">{person.phone}</a>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a href={person.linkedin} target="_blank" rel="noopener">linkedin.com/in/asadmujeeb</a>
+            </li>
+            <li>
+              <span>Resume</span>
+              <a href={person.resume} target="_blank" rel="noopener">Download PDF</a>
+            </li>
+          </ul>
+          <form method="post" onSubmit={submit} onChange={() => setStatus({ state: "idle" })}>
+            <h3>Write a message</h3>
+            <p className="draft-note">Continue to Gmail to review and send your message. You may need to sign in.</p>
             <div className="field-row">
               <label>
                 Your name
@@ -61,37 +86,19 @@ export default function Contact() {
             {/* Hidden from people; bots fill it in. */}
             <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-foot">
-              <button className="button">Send by email</button>
+              <button className="button">Continue to Gmail</button>
               <p className="form-status" role="status">
                 {status.state === "opened" && (
                   <>
-                    Your email app should open with the message ready. If it didn’t,{" "}
-                    <a href={status.mailto}>click here</a> or write to {person.email}.
+                    <a href={status.gmail}>Reopen Gmail</a> or{" "}
+                    <a href={status.mailto}>open your email app</a>.
                   </>
                 )}
               </p>
             </div>
           </form>
 
-          <ul className="channels">
-            <li>
-              <span>Email</span>
-              <a href={`mailto:${person.email}`}>{person.email}</a>
-              <button type="button" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
-            </li>
-            <li>
-              <span>WhatsApp</span>
-              <a href={person.whatsapp} target="_blank" rel="noopener">{person.phone}</a>
-            </li>
-            <li>
-              <span>LinkedIn</span>
-              <a href={person.linkedin} target="_blank" rel="noopener">linkedin.com/in/asadmujeeb</a>
-            </li>
-            <li>
-              <span>Resume</span>
-              <a href={person.resume} target="_blank" rel="noopener">Download PDF</a>
-            </li>
-          </ul>
+
         </div>
       </div>
     </section>

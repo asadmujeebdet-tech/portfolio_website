@@ -14,8 +14,8 @@ export const person = {
 export const heroSkills = ["Firebase", "GA4", "Looker Studio", "Power BI", "SQL", "Python", "n8n"];
 
 export const nav = [
-  { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
   { href: "#volunteer", label: "Volunteer" },
@@ -58,7 +58,7 @@ export const strengths = [
 
 export const keyProjects = [
   {
-    title: "One View: centralized analytics and automation system",
+    title: "One View analytics dashboard",
     text: "An end-to-end system that brings Google Ads, Google Analytics 4, Google AdMob and Firebase Analytics into one place. Using n8n, Python and other tools, I automated data collection, reporting, performance monitoring, alerting and custom report generation, giving teams a unified view of multiple ad accounts and app performance.",
     result: "One view of every ad account and app, for faster decisions",
     tools: ["Google Ads", "GA4", "Google AdMob", "Firebase Analytics", "n8n", "Python"],
@@ -66,7 +66,7 @@ export const keyProjects = [
   {
     title: "Revenue adjustment tracking automation",
     text: "An n8n automation that finds and tracks revenue deductions and adjustments across Google AdMob ad units. It shows which ad units lose revenue, so the team can investigate discrepancies and recover or prevent losses.",
-    result: "Thousands of dollars in potential revenue losses recovered or prevented",
+    result: "Ad unit discrepancies flagged for investigation",
     tools: ["n8n", "Google AdMob"],
   },
   {
@@ -86,7 +86,7 @@ export const keyProjects = [
 export const projects = [
   { title: "Customer churn prediction", result: "91% accuracy on 100K telecom records", text: "Random Forest and XGBoost ensemble, deployed as a Streamlit app for business users.", tools: "Python, scikit-learn, Streamlit" },
   { title: "Sales intelligence platform", result: "Automated refresh with row-level security", text: "PostgreSQL and Excel sources combined through Power Query for multi-client reporting.", tools: "Power BI, PostgreSQL, Python" },
-  { title: "Sales performance dashboard", result: "15% increase in quarterly revenue decisions", text: "Five-region sales analysis with custom DAX for year-on-year growth and territory ranking.", tools: "Power BI, DAX, SQL Server" },
+  { title: "Sales performance dashboard", result: "Quarterly sales comparisons across five regions", text: "Five-region sales analysis with custom DAX for year-on-year growth and territory ranking.", tools: "Power BI, DAX, SQL Server" },
   { title: "Customer segmentation engine", result: "25% higher campaign conversion", text: "RFM and K-Means on 50K+ customers, feeding personalized marketing.", tools: "Python, scikit-learn, Pandas" },
   { title: "Healthcare readmission analytics", result: "25% fewer 30-day readmissions", text: "Forecasting that flags high-risk patients before discharge.", tools: "Tableau, MySQL, time series" },
   { title: "Brand sentiment analytics", result: "200K+ tweets scored", text: "Sentiment and topic trends visualized for marketing teams.", tools: "Python, NLP, Tableau" },
