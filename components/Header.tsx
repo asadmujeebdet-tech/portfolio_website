@@ -45,7 +45,7 @@ export default function Header() {
       <header className={scrolled ? "header scrolled" : "header"}>
         <div className="wrap header-row">
           <a href="#top" className="brand" onClick={() => setOpen(false)}>
-            {person.name}
+            <span aria-hidden="true">AM<span>.</span></span><span className="sr">{person.name}</span>
           </a>
           <nav id="menu" className={open ? "menu open" : "menu"} aria-label="Primary">
             {nav.filter((item) => ["#projects", "#experience", "#skills", "#contact"].includes(item.href)).map((item, i) => (
@@ -61,7 +61,7 @@ export default function Header() {
             ))}
             <a href={person.linkedin} target="_blank" rel="noopener" onClick={() => setOpen(false)}>LinkedIn</a>
           </nav>
-          <a className="button small" href={person.resume} target="_blank" rel="noopener">Resume</a>
+          <a className="button small" href={person.resume} target="_blank" rel="noopener">Résumé</a>
           <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             {open ? "Close" : "Menu"}
           </button>
@@ -71,7 +71,7 @@ export default function Header() {
       <div className={dock ? "dock show" : "dock"} inert={!dock}>
         <a href={`mailto:${person.email}`}>Email</a>
         <a href={person.whatsapp} target="_blank" rel="noopener">WhatsApp</a>
-        <a href={person.resume} target="_blank" rel="noopener">Resume</a>
+        <a href={person.resume} target="_blank" rel="noopener">Résumé</a>
       </div>
     </>
   );

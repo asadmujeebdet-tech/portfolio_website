@@ -1,4 +1,4 @@
-import FunnelDemo from "@/components/FunnelDemo";
+import { Portrait, Work, Motion } from "@/components/Studio";
 import Image from "next/image";
 import Contact from "@/components/Contact";
 import MoreProjects from "@/components/MoreProjects";
@@ -8,7 +8,7 @@ import {
 } from "@/lib/data";
 
 const external = { target: "_blank", rel: "noopener" } as const;
-const current = experience[0];
+
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
   return (
@@ -30,45 +30,20 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <Header />
       <main id="main">
-        <section id="top" className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="available">Open to full-time roles and freelance projects</p>
-              <h1>{person.name}</h1>
-              <p className="role">{person.role}</p>
-              <p className="lead">
-                I track where users drop off across about 50 apps, investigate ad revenue changes
-                and automate reporting with GA4, Firebase and Python.
-              </p>
-              <div className="actions">
-                <a className="button" href="#projects">View case studies ↓</a>
-                <a className="button ghost" href={person.resume} {...external}>Download résumé</a>
+        <Motion />
+        <section id="top" className="intro">
+          <div className="wrap cover">
+            <div className="identity">
+              <p className="availability">Open to work <span> / </span> {person.location}</p>
+              <h1>Asad <span>Mujeeb<i>.</i></span></h1>
+              <p className="discipline">Data Analyst &amp; BI Engineer</p>
+              <p className="bio">I study how people use apps, trace changes in ad revenue and build tools that give teams their time back.</p>
+              <div className="links">
+                <a href="#projects" className="button">Explore my work <span aria-hidden="true">↓</span></a>
+                <a href="#contact">Let’s talk <span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a>
               </div>
-              <p className="byline">{current.company} · {person.location}</p>
             </div>
-
-            <div className="hero-photo">
-              <Image
-                src="/images/asad.webp"
-                alt={`Portrait of ${person.name}`}
-                width={900}
-                height={1200}
-                sizes="(max-width: 920px) 260px, 360px"
-                priority
-              />
-            </div>
-          </div>
-
-          <div className="wrap spotlight">
-            <div>
-              <span className="kicker">Featured project · Automation</span>
-              <h2>Faster app listing localization</h2>
-              <a href="#localization">See the workflow ↓</a>
-            </div>
-            <div className="time">
-              <span className="kicker">Localization time</span>
-              <strong>3.5–4 hours → <em>15–20 min</em></strong>
-            </div>
+            <Portrait />
           </div>
         </section>
 
@@ -83,25 +58,15 @@ export default function Home() {
           </ul>
         </section>
 
-        <Section id="projects" title="Case studies" intro="Explore a sample funnel, then see how I automate reporting and app operations.">
-          <div className="stack">
-            <FunnelDemo />
-            {[keyProjects[2], keyProjects[0], keyProjects[1], keyProjects[3]].map((f) => (
-              <article key={f.title} id={f === keyProjects[2] ? "localization" : undefined} className="card project">
-                <h3>{f.title}</h3>
-                <p className="outcome"><span>Outcome</span>{f.result}</p>
-                <details open={f === keyProjects[2]}>
-                  <summary>How it works</summary>
-                  <p>{f.text}</p>
-                </details>
-                <ul className="tags">{f.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-              </article>
-            ))}
+        <section id="projects" className="section work">
+          <div className="wrap">
+            <h2>Selected work<span>.</span></h2>
+            <Work items={keyProjects} />
+            <MoreProjects items={projects} />
           </div>
-          <MoreProjects items={projects} />
-        </Section>
+        </section>
 
-        <Section id="experience" title="Experience" intro="Where I have worked and what I delivered there.">
+        <Section id="experience" title="Experience" intro="From traffic analysis to machine learning and mobile analytics.">
           <ol className="jobs">
             {experience.map((job) => (
               <li key={job.company}>
@@ -121,7 +86,7 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="skills" title="Skills" intro="The tools and methods I use every day.">
+        <Section id="skills" title="Skills" intro="What I use to turn raw events into reports and working software.">
           <div className="skill-rows">
             {skills.map((s) => (
               <div key={s.title} className="skill-row">
